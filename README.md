@@ -1,27 +1,27 @@
 # Banmao Airdrop
 
-Repo này quản lý mã nguồn tại [banmao.fun/defi/airdrop](https://banmao.fun/defi/airdrop).
-Mã trong phạm vi đồng bộ sẽ **công khai** ở haivcon/banmao.fun. Không commit khóa, file môi trường hoặc dữ liệu người dùng.
+This repository owns the [Airdrop module](https://banmao.fun/defi/airdrop).
+Files in the sync scope become **public** in haivcon/banmao.fun. Never commit keys, environment files or user data.
 
-## Phát triển
+## Development
 
-Dùng Node 22.18+ và Git. Chạy `npm run dev` rồi mở http://localhost:3000/defi/airdrop.
-Lần đầu, lệnh này tạo bản sao website trong .preview, chép module và cài dependencies theo package-lock của website.
-Sửa trong repo nguồn, chạy lại lệnh để chép các thay đổi. Với file mới hoặc xóa, chạy `git add -A` trước.
-Không làm việc trực tiếp trong .preview. Để lấy nền website mới, đổi tên .preview và chạy lại.
-Chạy `npm run verify` để kiểm tra hợp đồng và TypeScript trong bản tích hợp.
+Use Node 22.18+ and Git. Run `npm run dev` and open http://localhost:3000/defi/airdrop.
+The first run clones the website into .preview, copies the module and installs the website lockfile dependencies.
+Edit files in the source repository and restart the command to refresh the preview. Stage new files and deletions with Git first.
+To refresh the website baseline, rename .preview and run again. Run `npm run verify` for MultiSender tests and TypeScript.
 
-## Phát hành
+## Publishing
 
-Push lên main. Workflow Sync Airdrop tại [banmao.fun](https://github.com/haivcon/banmao.fun/actions/workflows/airdrop-sync.yml)
-kiểm tra mỗi 15 phút hoặc có thể chạy bằng Run workflow trên main. GitHub có thể trì hoãn lịch chạy.
-Chỉ sửa các đường dẫn dưới đây từ repo này, mọi thay đổi trực tiếp ở website trong phạm vi này có thể bị ghi đè.
+Push to main. The [Sync Airdrop workflow](https://github.com/haivcon/banmao.fun/actions/workflows/airdrop-sync.yml)
+checks every 15 minutes or on manual dispatch from main. GitHub may delay scheduled runs.
+It opens a pull request when managed files change and merges after quality and Vercel pass.
+Edit these paths here. Direct changes to the same files in the website can be overwritten.
 
-- app/defi/airdrop (giao diện, worker, bản dịch, ABI và cấu hình)
-- app/api/airdrop-records và lib/airdrop (API, schema, truy vấn)
-- contracts/BanmaoAirdrop (Solidity, build và kiểm thử)
-- public/airdrop cho tài nguyên mới, public/defi/banmao_airdrop.{png,webp}, public/social/airdrop-v1.png và public/images/burn-3d/airdrop-gift.png
+- app/defi/airdrop for UI, workers, translations, ABI and deployment settings
+- app/api/airdrop-records and lib/airdrop for the API, schema and queries
+- contracts/BanmaoAirdrop for Solidity, build scripts and tests
+- public/airdrop for new assets, public/defi/banmao_airdrop.{png,webp}, public/social/airdrop-v1.png and public/images/burn-3d/airdrop-gift.png
 
-Website quản lý kết nối ví, menu, metadata dùng chung, client Turso và dependencies. Nếu cần thư viện mới, thêm vào website trước.
-Để hoàn tác, revert commit trong repo nguồn rồi push main. Không tự triển khai hợp đồng hoặc thay đổi dữ liệu on-chain.
-Xem [tài liệu hợp đồng](contracts/BanmaoAirdrop/README.md).
+The website supplies wallet integration, navigation, shared metadata, the Turso client and dependencies.
+Add new dependencies to the website first. Revert a source commit and push to main to roll back.
+Sync never deploys smart contracts. See the [contract guide](contracts/BanmaoAirdrop/README.md).
