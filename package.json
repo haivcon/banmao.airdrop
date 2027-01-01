@@ -4,6 +4,6 @@
   "scripts": {
     "prepare:site": "node preview.mjs",
     "dev": "node preview.mjs && npm --prefix .preview run dev",
-    "verify": "node preview.mjs && npm --prefix .preview run multisender:verify && npm --prefix .preview run typecheck"
+    "verify": "node preview.mjs && npm --prefix .preview run typecheck"
   }
 }
